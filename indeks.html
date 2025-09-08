@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Rama!</title>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+  </style>
+</head>
+<body>
+
+    <h1 id="bubble-text"> cie ulang tahun <br>
+           traktiranya dong..</h1>
+
+    <div class="desktop">
+        <div class="icon-container">
+            <div class="icon" id="hadiah-icon">
+                <div class="icon-box">
+                    🎁
+                </div>
+                <span>Hadiah</span>
+            </div>
+            <div class="icon" id="musik-icon">
+                <div class="icon-box">
+                    🎵
+                </div>
+                <span>Musik</span>
+            </div>
+            <div class="icon" id="cake-icon">
+                <div class="icon-box">
+                    🎂
+                </div>
+                <span>Cake</span>
+            </div>
+            <div class="icon" id="galeri-icon">
+                <div class="icon-box">
+                    🖼️
+                </div>
+                <span>Galeri</span>
+            </div>
+        </div>
+
+        <div class="taskbar">
+            <span class="taskbar-button" id="shutdown-button">Shutdown</span>
+            <span class="taskbar-clock"></span> 
+        </div>
+    </div>
+
+    <!-- Jendela Hadiah -->
+    <div class="window" id="hadiah-window">
+        <div class="window-header">
+            <span>Hadiah</span>
+            <span class="window-close">X</span>
+        </div>
+        <div class="window-content">
+            <p style="font-size: 1.2em; text-align: center; padding-top: 20px;">Selamat ulang tahun yang ke-18, Rama Aditiya Putra Pratama!</p>
+            <p style="font-size: 1em; text-align: center;">Semoga panjang umur, sehat selalu,makin besarr!!!🌊🌊🌊, dan makin kalcer yeee. We are so proud of you!</p>
+        </div>
+    </div>
+    
+    <!-- Jendela Musik -->
+    <div class="window" id="musik-window">
+        <div class="window-header">
+            <span>Musik</span>
+            <span class="window-close">X</span>
+        </div>
+        <div class="window-content">
+            <h3 style="text-align: center;">HiVi! - Teman Sejati</h3>
+            <p style="font-size: 0.9em;">
+            Kadang saling canda tawa<br>
+            Kadang benci besok lupa<br>
+            Oh indahnya masa SMA<br>
+            Meski tak ada yang abadi<br>
+            Tapi kamu kan selalu di hati<br>
+            Kemanapun dua kaki ini melangkah nanti<br>
+            Ku ingin kau mengerti<br>
+            Bagiku kau teman sejati
+            </p>
+            <audio id="hivi-audio" controls style="width: 100%; margin-top: 10px;">
+                <source src="image/Audio WhatsApp 2025-09-08 pukul 15.50.46_a5c77e6a.mp3" type="audio/mpeg">
+                Maaf, browser kamu tidak mendukung pemutaran audio.
+            </audio>
+        </div>
+    </div>
+
+    <!-- Jendela Cake -->
+    <div class="window" id="cake-window">
+        <div class="window-header">
+            <span>Cake</span>
+            <span class="window-close">X</span>
+        </div>
+        <div class="window-content" style="display: flex; flex-direction: column; align-items: center; padding: 20px;">
+            <p>Tiuplah lilinnya, Rama!</p>
+            <img id="cake-animation" src="image/Gambar WhatsApp 2025-09-08 pukul 10.28.06_fa1d7881.jpg" alt="Animasi tiup lilin">
+        </div>
+    </div>
+
+    <!-- Jendela Galeri -->
+    <div class="window" id="galeri-window">
+        <div class="window-header"> 
+            <span>Galeri</span>
+            <span class="window-close">X</span>
+        </div>
+        <div class="window-content gallery-container">
+            <!-- Ganti URL gambar ini dengan foto-foto kalian -->
+            <img src="image/Gambar WhatsApp 2025-09-08 pukul 10.35.58_cb1e5b22.jpg" alt="Foto 1">
+            <img src="image/Gambar WhatsApp 2025-09-08 pukul 08.01.01_3a89b272.jpg" alt="Foto 2">
+            <img src="image/Gambar WhatsApp 2025-09-08 pukul 10.37.13_bc32f261.jpg" alt="Foto 3">
+            <img src="image/Gambar WhatsApp 2025-09-08 pukul 11.30.46_6f5ce5af.jpg" alt="Foto 4">
+        </div>
+    </div>
+
+    <div class="shutdown-message">
+        <p>Makasih sudah mau temenan ya besss,</p>
+        <p>selamat ulang tahun bess!</p> 
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const icons = {
+                hadiah: document.getElementById('hadiah-icon'), 
+                musik: document.getElementById('musik-icon'),
+                cake: document.getElementById('cake-icon'),
+                galeri: document.getElementById('galeri-icon')
+            };
+
+            const windows = {
+                hadiah: document.getElementById('hadiah-window'),
+                musik: document.getElementById('musik-window'),
+                cake: document.getElementById('cake-window'),
+                galeri: document.getElementById('galeri-window')
+            };
+
+            const shutdownButton = document.getElementById('shutdown-button');
+            const shutdownMessage = document.querySelector('.shutdown-message');
+            const audioPlayer = document.getElementById('hivi-audio');
+            const bubbleText = document.getElementById('bubble-text');
+
+            const updateClock = () => {
+                const clock = document.querySelector('.taskbar-clock');
+                const now = new Date();
+                const time = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const date = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                clock.textContent = `${time} ${date}`;
+            };
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            const openWindow = (windowId) => {
+                Object.values(windows).forEach(win => win.style.display = 'none');
+                const windowElement = windows[windowId];
+                if (windowElement) {
+                    windowElement.style.display = 'flex';
+                    windowElement.style.top = '50%';
+                    windowElement.style.left = '50%';
+                    windowElement.style.transform = 'translate(-50%, -50%)';
+                }
+            };
+            
+            const closeWindow = (windowId) => {
+                const windowElement = windows[windowId];
+                if (windowElement) {
+                    windowElement.style.display = 'none';
+                    if (windowId === 'musik' && !audioPlayer.paused) {
+                        audioPlayer.pause();
+                        audioPlayer.currentTime = 0;
+                    }
+                }
+            };
+
+            icons.hadiah.addEventListener('click', () => openWindow('hadiah'));
+            icons.musik.addEventListener('click', () => {
+                openWindow('musik');
+                audioPlayer.play();
+            });
+            icons.cake.addEventListener('click', () => openWindow('cake'));
+            icons.galeri.addEventListener('click', () => openWindow('galeri'));
+
+            document.querySelectorAll('.window-close').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const windowElement = e.target.closest('.window');
+                    const windowId = windowElement.id.replace('-window', '');
+                    closeWindow(windowId);
+                });
+            });
+
+            shutdownButton.addEventListener('click', () => {
+                bubbleText.style.display = 'none';
+                shutdownMessage.style.display = 'flex';
+                setTimeout(() => {
+                    document.body.innerHTML = '';
+                    document.body.style.backgroundColor = '#000';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
